@@ -66,10 +66,30 @@ jobs:
         with:
           python-version: '3.13'
 
+      # to add caching we have to add a step before packages download starts
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        with:
+          # in this we have to add path which we want to cache
+          path: ~/.cache/pip
+
+          # Creates a unique cache key based on:
+          # - Operating system.
+          # - Package manager (pip).
+          # - Hash of your requirements.txt file.
+          
+          # If you change your dependencies, the hash changes and GitHub Actions creates a new cache.
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+
+      # 1. GitHub Actions cache restores previously saved packages into `~/.cache/pip`.
+      # 2. Pip already knows this default cache directory.
+      # 3. When `pip install -r requirements.txt` runs, pip checks its cache for reusable downloads.
+      # 4. If packages are cached, pip can reuse them instead of downloading them again.
+      # 5. At the end of the job, GitHub Actions saves the updated cache for future workflow runs.
       
       # now we are downloading packages
       - name: Downloading packages
-        run: pip install pytest
+        run: pip install -r requirements.txt
 
       # run testcase
       - name: Run testcases
@@ -153,8 +173,16 @@ jobs:
         with:
           python-version: '3.13'
 
+      # to add caching we have to add a step before packages download starts
+      - name: Cache dependencies
+        uses: actions/cache@v3
+        with:
+          # in this we have to add path which we want to cache
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+
       - name: Downloading packages
-        run: pip install pytest
+        run: pip install -r requirements.txt
 
       - name: Run testcases
         run: pytest
