@@ -161,9 +161,9 @@ jobs:
 
       - name: Output filename
 
-        # needs.build: Refers to a job named build that the current job depends on
-        # .outputs.script-file: Accesses the output variable named script-file exposed by the build job.
-        run: echo "${{needs.build.outputs.script-file}}"
+        # needs.test: Refers to a job named test that the current job depends on
+        # .outputs.script-file: Accesses the output variable named script-file exposed by the test job.
+        run: echo "${{needs.test.outputs.script-file}}"
 
       - name: Output Github context
 
