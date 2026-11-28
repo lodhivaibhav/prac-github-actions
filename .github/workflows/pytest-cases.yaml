@@ -35,6 +35,13 @@ on:
 jobs: 
   test:
     runs-on: ubuntu-latest
+    outputs:
+      # this is the identifier we are able to access the output value
+      # script-file is the custom name
+
+      # publish is the id: that we have defined in steps
+      # variable_x is name that we have defined below in the steps
+      script-file: ${{ steps.publish.outputs.variable_x}}
     steps:
       # so the workflow runs on a machine that does not have our code
       # so the first step is to download it
@@ -91,6 +98,21 @@ jobs:
             hello.txt
             test/test_math_module.py
 
+      - name: Publish Python filename
+
+        # This step defines a name (id) that allows you to reference this step later in your GitHub Actions workflow.
+        id: publish
+        
+        # command finds Python files inside the test directory and executes an echo command for each matching file.
+        # find test/*.py -type f -execdir echo '{}'  ';'
+        
+        # This command finds Python files and writes their paths into $GITHUB_OUTPUT ,
+        # making them available as step outputs in GitHub Actions.
+        # variable_x is simply a custom output variable name that we have have chosen
+        # $GITHUB_OUTPUT is used to pass data from one step to another within a job
+
+        run: find test/*.py -type f -execdir echo 'variable_x={}' >> $GITHUB_OUTPUT  ';'
+
   # just added one more job to practice same as previous one
   deploy:
 
@@ -136,6 +158,12 @@ jobs:
 
       - name: Run testcases
         run: pytest
+
+      - name: Output filename
+
+        # needs.build: Refers to a job named build that the current job depends on
+        # .outputs.script-file: Accesses the output variable named script-file exposed by the build job.
+        run: echo "${{needs.build.outputs.script-file}}"
 
       - name: Output Github context
 
