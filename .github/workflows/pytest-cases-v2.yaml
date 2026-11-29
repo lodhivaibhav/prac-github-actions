@@ -15,9 +15,12 @@ env:
 jobs:
   deploy:
     
-    #  we can define env variables at JOB level/ and we can define that to STEP level 
+    # we can define env variables at JOB level/ and we can define that to STEP level 
+    # let's say we want to add some test that depends on env variables then those test going to run fine
     env:
-      MONGO_DB_PASSWORD: DB_PASSWORD
+
+      # so here we are accessing a secret variable
+      MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORD}}
 
     runs-on: ubuntu-latest
     steps:
