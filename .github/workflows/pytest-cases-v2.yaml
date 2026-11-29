@@ -22,7 +22,10 @@ jobs:
 
       # so here we are accessing a secret variable
       # if we have defined environment then value will be fetched from that environment
-      MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORDd}}
+      
+      # Environment secrets take precedence over repository and organization secrets when they have the same name.
+      # Merely declaring an environment doesn't mean every secret automatically comes from that environment.
+      MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORD}}
 
     runs-on: ubuntu-latest
     steps:
