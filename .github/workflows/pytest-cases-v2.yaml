@@ -1,0 +1,38 @@
+name: Testing with Environment variables
+
+on: 
+  push:
+    branches:
+      - main
+      - dev
+
+# here we are providing the env variables
+# we have added it on workflow level so it is going to be available to all jobs
+# unless a job define this variable then that job is going to overwrite it
+env:
+  MONGO_DB_NAME: DB_NAME
+
+jobs:
+  deploy:
+    
+    #  we can define env variables at JOB level/ and we can define that to STEP level 
+    env:
+      MONGO_DB_PASSWORD: DB_PASSWORD
+
+    runs-on: ubuntu-latest
+    steps:
+      
+      - name: list files
+        run: ls
+
+      - name: Get code
+
+        uses: actions/checkout@v7
+
+      - name: Install python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: print env varibales
+        run: echo $MONGO_DB_PASSWORD $MONGO_DB_NAME
