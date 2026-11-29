@@ -14,12 +14,14 @@ env:
 
 jobs:
   deploy:
-    
+    # in here we are adding from which environment we are fetching values
+    environment: testing
     # we can define env variables at JOB level/ and we can define that to STEP level 
     # let's say we want to add some test that depends on env variables then those test going to run fine
     env:
 
       # so here we are accessing a secret variable
+      # if we have defined environment then value will be fetched from that environment
       MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORD}}
 
     runs-on: ubuntu-latest
