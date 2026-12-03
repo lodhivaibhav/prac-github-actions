@@ -44,3 +44,24 @@ jobs:
 
       - name: print env varibales
         run: echo $MONGO_DB_PASSWORD $MONGO_DB_NAME
+
+      - name: Run testcases
+
+        # now we have added id so if condition can point to it
+        id: run-tests
+        run: pytest
+
+
+      # now we want this to upload only when the test case fails not everytime
+      - name: upload test report
+
+        # now we have added a condition here
+        # so here run-tests is the id that we have assigned to witch we are targeting
+        # outcome contains value like success, failure, cancelled, skipped
+        if: ${{ steps.run-tests.outcome == 'failure' }}
+        
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-report
+          path: |
+            test/test_math_module.py
