@@ -60,7 +60,7 @@ jobs:
         # outcome contains value like success, failure, cancelled, skipped
         if: ${{ steps.run-tests.outcome == 'failure' }}
         
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: test-report
           path: |
