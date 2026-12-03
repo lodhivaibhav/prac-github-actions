@@ -45,6 +45,9 @@ jobs:
       - name: print env varibales
         run: echo $MONGO_DB_PASSWORD $MONGO_DB_NAME
 
+      - name: Downloading packages
+        run: pip install -r requirements.txt
+
       - name: Run testcases
 
         # now we have added id so if condition can point to it
