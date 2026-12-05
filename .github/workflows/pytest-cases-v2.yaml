@@ -112,9 +112,9 @@ jobs:
           echo "This ran something went wrong"
           echo "This ran this is github context "
 
-      - name: using reusable wrokflow
-        # here we have defined the path to the relative path we could also have added a other repo here
-        uses: ./.github/workflows/reusable.yaml
+  reusable-deploy:
+    # here we have defined the path to the relative path we could also have added a other repo here
+    uses: ./.github/workflows/reusable.yaml
 
 
   # we can use if condition on job level in previous section we have added it on Step level
