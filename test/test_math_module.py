@@ -17,4 +17,4 @@ def test_mul():
 def test_div():
     print("working on div test!!!")
     result  = 4//2
-    assert result == 2
+    assert result == 1

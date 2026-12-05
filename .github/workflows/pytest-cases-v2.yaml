@@ -83,8 +83,23 @@ jobs:
           path: |
             test/test_math_module.py
 
+      - name: Error Produce
+        # If this step fails, GitHub Actions will continue executing
+        # subsequent steps instead of stopping the job.
+        # The job will not be marked as failed solely because of this step.
+        continue-on-error: true
 
-  # we can if condition on job level in previous step we have added it on JOB level
+        # now we have added id so if condition can point to it
+        id: run-tests
+        run: pytest
+
+      - name: This ran
+        run: |
+          echo "This ran something went wrong"
+          echo "This ran this is github context "
+
+
+  # we can use if condition on job level in previous section we have added it on Step level
   report:
     needs: [deploy]
     # this is going to return true if any previous job was failed
