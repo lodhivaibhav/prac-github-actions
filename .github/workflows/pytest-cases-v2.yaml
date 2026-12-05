@@ -89,8 +89,6 @@ jobs:
         # The job will not be marked as failed solely because of this step.
         continue-on-error: true
 
-        # now we have added id so if condition can point to it
-        id: run-tests
         run: pytest
 
       - name: This ran
