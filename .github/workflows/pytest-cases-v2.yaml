@@ -98,7 +98,7 @@ jobs:
 
         # now we have combined this with failure()
 
-        if: failure() && steps.run-tests.outcome == 'failure'
+        # if: failure() && steps.run-tests.outcome == 'failure'
         
         uses: actions/upload-artifact@v4
         with:
@@ -113,8 +113,14 @@ jobs:
           echo "This ran this is github context "
 
   reusable-deploy:
+    needs: [deploy]
     # here we have defined the path to the relative path we could also have added a other repo here
     uses: ./.github/workflows/reusable.yaml
+
+    with:
+
+      # this is the name of variable that we have defined in the reusable workflow file ( ** artifact-name ) 
+      artifact-name: test-report
 
 
   # we can use if condition on job level in previous section we have added it on Step level

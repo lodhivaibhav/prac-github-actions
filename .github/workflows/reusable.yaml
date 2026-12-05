@@ -1,10 +1,38 @@
 name: Reusable Deploy
 
-# by this now it can be called from other workflow
-on: workflow_call
+# by this now it can be called from other workflow ( ** workflow_call )
+on: 
+  workflow_call:
+    inputs:
+      artifact-name:
+        description: The name of the deployable artifact file
+        required: true
+
+        # we have added deafult value here
+        default: dist
+        type: string
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # here we are downloading the artifact that we have uploaded in other workflow
+      - name: Downloading artifact
+        # using action to download 
+        uses: actions/download-artifact@v4
+
+        # adding some additional configuration 
+        with:
+
+          # name of the artifact that we want to download
+          # so we want it to be dynamic so other workflow can also use it
+
+          # here we have added the input variable name
+          name: ${{inputs.artifact-name}}
+      
+      # in the next step we have printed the files we have downloaded
+      - name: List files
+        run: ls
+      
       - name: Output information
         run: echo "Deploying and uploading"
