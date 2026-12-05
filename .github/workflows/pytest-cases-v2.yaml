@@ -133,9 +133,9 @@ jobs:
 
 
   # This is accessing an output from another job in your GitHub Actions workflow.
-  
+
   print-deploy-result:
-    needs: deploy
+    needs: [reusable-deploy]
     runs-on: ubuntu-latest
     steps:
       - name: print deploy output
