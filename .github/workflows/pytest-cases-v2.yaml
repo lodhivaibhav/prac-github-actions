@@ -139,7 +139,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: print deploy output
-        run: echo "${{ needs.deploy.outputs.result }}"
+        run: echo "${{ needs.reusable-deploy.outputs.result }}"
 
   # we can use if condition on job level in previous section we have added it on Step level
   report:
