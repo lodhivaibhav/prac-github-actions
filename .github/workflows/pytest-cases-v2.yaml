@@ -75,7 +75,7 @@ jobs:
 
         # now we have combined this with failure()
 
-        if: failure() && ${{ steps.run-tests.outcome == 'failure' }}
+        if: failure() && steps.run-tests.outcome == 'failure'
         
         uses: actions/upload-artifact@v4
         with:
