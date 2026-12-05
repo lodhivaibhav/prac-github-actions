@@ -61,7 +61,21 @@ jobs:
         # now we have added a condition here
         # so here run-tests is the id that we have assigned to witch we are targeting
         # outcome contains value like success, failure, cancelled, skipped
-        if: ${{ steps.run-tests.outcome == 'failure' }}
+
+        # but there is still a problem persist even when we added condition this still does not run this step when fails
+        # still now github ignore next step when previous steps fails
+
+        # for the resuce comes special conditional functions
+
+        # SPECIAL CONDITIONAL FUNCTIONS
+        # - failure()   -- returns true when any previous step or job failed
+        # - success()   -- returns true when none of the previous steps have failed
+        # - always()    -- causes the step to always execute, even when cancelled
+        # - cancelled() -- returns true if the workflow has been cancelled
+
+        # now we have combined this with failure()
+
+        if: failure() && ${{ steps.run-tests.outcome == 'failure' }}
         
         uses: actions/upload-artifact@v4
         with:
