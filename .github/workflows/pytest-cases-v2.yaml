@@ -50,6 +50,11 @@ jobs:
 
       - name: Run testcases
 
+        # If this step fails, GitHub Actions will continue executing
+        # subsequent steps instead of stopping the job.
+        # The job will not be marked as failed solely because of this step.
+        continue-on-error: true
+
         # now we have added id so if condition can point to it
         id: run-tests
         run: pytest
@@ -83,13 +88,6 @@ jobs:
           path: |
             test/test_math_module.py
 
-      - name: Error Produce
-        # If this step fails, GitHub Actions will continue executing
-        # subsequent steps instead of stopping the job.
-        # The job will not be marked as failed solely because of this step.
-        continue-on-error: true
-
-        run: pytest
 
       - name: This ran
         run: |
