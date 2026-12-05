@@ -14,6 +14,15 @@ env:
 
 jobs:
   deploy:
+
+    # It allows you to run the same job multiple times with different configurations without writing the job repeatedly.
+    # GitHub Actions automatically creates 4 different job combinations.
+
+    strategy:
+      matrix:
+        python-version: ['3.13', '3.12']
+        operating-system: [ubuntu-latest, windows-latest]
+
     # in here we are adding from which environment we are fetching values
     environment: testing
     # we can define env variables at JOB level/ and we can define that to STEP level 
@@ -27,7 +36,8 @@ jobs:
       # Merely declaring an environment doesn't mean every secret automatically comes from that environment.
       MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORD}}
 
-    runs-on: ubuntu-latest
+    # this will fetch values from github strategy
+    runs-on: ${{ matrix.operating-system }}
     steps:
       
       - name: list files
@@ -40,7 +50,8 @@ jobs:
       - name: Install python
         uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          # this will fetch values from github strategy
+          python-version: ${{ matrix.python-version }}
 
       - name: print env varibales
         run: echo $MONGO_DB_PASSWORD $MONGO_DB_NAME
@@ -53,6 +64,10 @@ jobs:
         # If this step fails, GitHub Actions will continue executing
         # subsequent steps instead of stopping the job.
         # The job will not be marked as failed solely because of this step.
+
+        # outcome records the actual execution result (failure).
+        # conclusion records the final result after continue-on-error (success).
+
         continue-on-error: true
 
         # now we have added id so if condition can point to it
