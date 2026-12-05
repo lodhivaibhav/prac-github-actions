@@ -1,0 +1,10 @@
+name: Reusable Deploy
+
+# by this now it can be called from other workflow
+on: workflow_call
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output information
+        run: echo "Deploying and uploading"

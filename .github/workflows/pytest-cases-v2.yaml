@@ -1,4 +1,4 @@
-name: Testing with Environment variables
+name: Testing with Environment variables and using reusable workflow
 
 on: 
   push:
@@ -22,6 +22,9 @@ jobs:
       matrix:
         python-version: ['3.13', '3.12']
         operating-system: [ubuntu-latest, windows-latest]
+
+        # we can add include and exclude key to have more control on the this strategy
+
 
     # in here we are adding from which environment we are fetching values
     environment: testing
@@ -108,6 +111,10 @@ jobs:
         run: |
           echo "This ran something went wrong"
           echo "This ran this is github context "
+
+      - name: using reusable wrokflow
+        # here we have defined the path to the relative path we could also have added a other repo here
+        uses: ./.github/workflows/reusable.yaml
 
 
   # we can use if condition on job level in previous section we have added it on Step level
