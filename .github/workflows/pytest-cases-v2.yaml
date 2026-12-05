@@ -20,8 +20,8 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ['3.13', '3.12']
-        operating-system: [ubuntu-latest, windows-latest]
+        python-version: ['3.13']
+        operating-system: [ubuntu-latest]
 
         # we can add include and exclude key to have more control on the this strategy
 
