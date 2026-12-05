@@ -122,6 +122,24 @@ jobs:
       # this is the name of variable that we have defined in the reusable workflow file ( ** artifact-name ) 
       artifact-name: test-report
 
+    # When you call a reusable workflow using uses, GitHub executes the jobs and steps defined inside that reusable workflow.
+    # You cannot define additional steps in the calling job.
+    
+    # steps:
+    #   - name: Output information
+    #     run: |
+    #       echo "something went wrong"
+    #       echo " this is github context "
+
+
+  # This is accessing an output from another job in your GitHub Actions workflow.
+  
+  print-deploy-result:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: print deploy output
+        run: echo "${{ needs.deploy.outputs.result }}"
 
   # we can use if condition on job level in previous section we have added it on Step level
   report:

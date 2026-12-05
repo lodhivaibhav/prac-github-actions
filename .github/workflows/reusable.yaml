@@ -11,9 +11,25 @@ on:
         # we have added deafult value here
         default: dist
         type: string
+    
+    # here we can add some secrets that we want to add
+    # secrets:
+
+
+
+    # here we can add output
+    outputs:
+      result:
+        description: The result of the deployment operation
+        value: ${{ jobs.deploy.outputs.outcome }}
+      
 
 jobs:
   deploy:
+    outputs:
+      # set-result: is the name of the id that we have defined
+      # step-result is an output variable created by a previous step named set-result
+      outcome: ${{steps.set-result.outputs.step-result}}
     runs-on: ubuntu-latest
     steps:
       # here we are downloading the artifact that we have uploaded in other workflow
@@ -36,3 +52,7 @@ jobs:
       
       - name: Output information
         run: echo "Deploying and uploading"
+
+      - name: set output result
+        id: set-result
+        run: echo "step-result=success" >> $GITHUB_OUTPUT
