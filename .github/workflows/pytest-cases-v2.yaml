@@ -145,7 +145,7 @@ jobs:
   report:
     needs: [deploy]
     # this is going to return true if any previous job was failed
-    if: failure()
+    # if: failure()
     runs-on: ubuntu-latest
 
     # to put a job inside a container we have to add a key container
