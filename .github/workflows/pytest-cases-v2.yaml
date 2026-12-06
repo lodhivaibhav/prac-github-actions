@@ -147,6 +147,11 @@ jobs:
     # this is going to return true if any previous job was failed
     if: failure()
     runs-on: ubuntu-latest
+
+    # to put a job inside a container we have to add a key container
+    # we have defined the name of the image
+    container:
+      image: python
     steps:
       - name: Output information
         run: |
