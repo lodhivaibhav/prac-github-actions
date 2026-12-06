@@ -153,7 +153,7 @@ jobs:
     container:
       image: python
     steps:
-      - name: Output information
+      - name: Output information with container
         run: |
           echo "something went wrong"
           echo " this is github context "
