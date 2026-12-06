@@ -157,3 +157,52 @@ jobs:
         run: |
           echo "something went wrong"
           echo " this is github context "
+
+
+  # example: hosts a database use of service-container
+  # runs inside the container ( hosted by a runner )
+  # jobs steps can communicate with service containers ( and the services exposed by them )
+
+
+  # container vs services
+  
+  # Feature	      container	                                services
+  
+  # Purpose	      Runs your job inside a container	        Runs supporting containers
+  # Example	      Python application environment	          PostgreSQL, Redis
+  # Job steps	    Execute inside container	                Execute on runner by default
+  # Multiple	    One job container	                        Multiple service containers
+
+  service-container:
+    needs: [report]
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test_db
+        ports:
+          - 5432:5432
+
+    steps:
+
+      - name: Get code
+        uses: actions/checkout@v7
+
+      - name: Install python
+        uses: actions/setup-python@v7
+        with:
+          # this will fetch values from github strategy
+          python-version: ${{ matrix.python-version }}
+
+      - name: Downloading packages
+        run: pip install -r requirements.txt
+
+      - name: Run testcases
+        id: run-tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
+        run: pytest
