@@ -1,4 +1,5 @@
 
+import mimetypes
 import os
 import boto3
 from botocore.config import Config
@@ -28,8 +29,13 @@ def run():
             # Construct the local file path
             file_path = os.path.join(root, file)
 
+            content_type, _ = mimetypes.guess_type(file_path)
+            extra_args = {}
+            if content_type:
+                extra_args["ContentType"] = content_type
+
             # Upload the file to the specified S3 bucket
-            s3_client.upload_file(file_path, bucket, file)
+            s3_client.upload_file(file_path, bucket, file, ExtraArgs=extra_args or None)
 
     # 5. Construct the S3 static website URL
     website_url = f'http://{bucket}.s3-website.{bucket_region}.amazonaws.com'
