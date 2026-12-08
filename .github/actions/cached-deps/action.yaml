@@ -13,7 +13,7 @@ inputs:
 outputs:
   used-cache:
     description: 'whether the python was installed'
-    value: ${{setps.install.outputs.cache}}
+    value: ${{steps.install.outputs.cache}}
 
 
 # these are mandatory keys
