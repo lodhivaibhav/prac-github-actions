@@ -118,3 +118,13 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
         run: pytest
+
+  # we have to push node modules folder also as action does not going to download modules
+
+  # GitHub Actions does not automatically run npm install to download your
+  # JavaScript Action's dependencies when someone uses your action.
+  information:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run custom JS action
+        uses: ./.github/actions/deploy-s3-script
