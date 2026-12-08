@@ -125,6 +125,7 @@ jobs:
       - name: Get code
         uses: actions/checkout@v7
       - name: Run custom JS action
+        id: deploy
         uses: ./.github/actions/deploy-s3-script
         env:
           AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
@@ -133,6 +134,9 @@ jobs:
           bucket: 'custom-action-hosting-testing'
           dist-folder: ./dist
 
+      - name: Output information of the URL
+        run: |
+          echo "Live URL: ${{steps.deploy.outputs.website-url}}"
 
   # we have to push node modules folder also as action does not going to download modules
 

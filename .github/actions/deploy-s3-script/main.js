@@ -54,8 +54,11 @@ function run() {
 
 
 
-    // Print a notice message in the GitHub Actions workflow logs
-    core.notice('Hello from my custom JavaScript Action!');
+    // Construct the S3 static website URL using the bucket name and AWS region
+    const websiteUrl = `http://${bucket}.s3-website-${bucketRegion}.amazonaws.com`;
+
+    // Set website-url as an output of the custom GitHub Action
+    core.setOutput('website-url', websiteUrl);
 
 }
 

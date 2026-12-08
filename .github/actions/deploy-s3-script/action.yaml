@@ -17,6 +17,11 @@ inputs:
     description: the folder containing the deployable files
     required: true
 
+  
+outputs:
+  website-url:
+    description: 'The url of the deployed website.'
+
 runs:
   # if we are making js action wee have to to use node for using keyword
   using: 'node16'
