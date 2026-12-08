@@ -9,6 +9,12 @@ inputs:
     required: false
     default: 'true'
 
+  
+outputs:
+  used-cache:
+    description: 'whether the python was installed'
+    value: ${{setps.install.outputs.cache}}
+
 
 # these are mandatory keys
 runs:
@@ -27,6 +33,9 @@ runs:
         python-version: ${{ matrix.python-version }}
           
     - name: Downloading packages
-      run: pip install -r requirements.txt
+      id: install
+      run: |
+        pip install -r requirements.txt
+        echo "cache='${{inputs.caching}}' " >> $GITHUB_OUTPUT
       # now shell key we have to provide if we are using run key
       shell: bash
