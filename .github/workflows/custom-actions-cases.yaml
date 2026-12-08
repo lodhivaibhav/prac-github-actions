@@ -40,7 +40,9 @@ jobs:
 
         # we have not mentioned our action.yaml because it is always going to search with that file name anyways
         uses: ./.github/actions/cached-deps
-
+        with:
+          # here we are adding input variable that is used by /actions/cached-deps
+          caching: 'false'
 
       - name: Run testcases
         continue-on-error: true

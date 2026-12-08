@@ -1,6 +1,15 @@
 name: "Get and cache dependencies"
 description: 'get the dependencies'
 
+
+# here we are adding inputs to the actions
+inputs:
+  caching:
+    description: "whether to install python or not"
+    required: false
+    default: 'true'
+
+
 # these are mandatory keys
 runs:
   # and for composite actions for using key we have to put value as 'composite'
@@ -10,6 +19,9 @@ runs:
   # just add which we want to use
   steps:
     - name: Install python
+
+      # here we are using the caching variable
+      if: inputs.caching == true
       uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
