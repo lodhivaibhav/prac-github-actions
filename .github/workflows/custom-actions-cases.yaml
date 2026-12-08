@@ -119,6 +119,21 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
         run: pytest
 
+  deploy-s3:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v7
+      - name: Run custom JS action
+        uses: ./.github/actions/deploy-s3-script
+        env:
+          AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+          AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+        with:
+          bucket: 'custom-action-hosting-testing'
+          dist-folder: ./dist
+
+
   # we have to push node modules folder also as action does not going to download modules
 
   # GitHub Actions does not automatically run npm install to download your
@@ -128,5 +143,5 @@ jobs:
     steps:
       - name: Get code
         uses: actions/checkout@v7
-      - name: Run custom JS action
-        uses: ./.github/actions/deploy-s3-script
+      # - name: Run custom JS action
+      #   uses: ./.github/actions/deploy-s3-script

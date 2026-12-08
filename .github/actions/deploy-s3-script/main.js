@@ -29,6 +29,30 @@ const exec = require('@actions/exec');
 
 // Main function where our custom action logic will be written
 function run() {
+        
+
+    // 1. Get input values from action.yml
+
+    // Get the S3 bucket name (required: true means it must be provided)
+    const bucket = core.getInput('bucket', { required: true });
+
+    // Get the AWS region where the S3 bucket exists
+    const bucketRegion = core.getInput('bucket-region', { required: true });
+
+    // Get the local folder containing files to upload
+    const distFolder = core.getInput('dist-folder', { required: true });
+
+
+    // 2. Upload files to S3
+
+    // Construct the S3 destination URI using the bucket name
+    const s3Uri = `s3://${bucket}`;
+
+    // Execute AWS CLI command to synchronize local files with the S3 bucket
+    // --region specifies the AWS region
+    exec.exec(`aws s3 sync ${distFolder} ${s3Uri} --region ${bucketRegion}`);
+
+
 
     // Print a notice message in the GitHub Actions workflow logs
     core.notice('Hello from my custom JavaScript Action!');
