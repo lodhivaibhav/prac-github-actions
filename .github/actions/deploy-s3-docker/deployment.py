@@ -10,8 +10,8 @@ def run():
     # GitHub automatically exposes action inputs as environment variables.
 
     bucket = os.environ['INPUT_BUCKET']
-    bucket_region = os.environ['INPUT_BUCKET_REGION']
-    dist_folder = os.environ['INPUT_DIST_FOLDER']
+    bucket_region = os.environ['INPUT_BUCKET-REGION']
+    dist_folder = os.environ['INPUT_DIST-FOLDER']
 
     # 2. Configure AWS client with the specified bucket region
     configuration = Config(region_name=bucket_region)
