@@ -1,0 +1,114 @@
+
+name: Testing with custom actions
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+
+env:
+  MONGO_DB_NAME: DB_NAME
+
+jobs:
+  deploy:
+    strategy:
+      matrix:
+        python-version: ['3.13']
+        operating-system: [ubuntu-latest]
+
+    environment: testing
+
+    env:
+      MONGO_DB_PASSWORD: ${{ secrets.MONGO_DB_PASSWORD }}
+
+    runs-on: ${{ matrix.operating-system }}
+
+    steps:
+      - name: list files
+        run: ls
+
+      - name: Get code
+        uses: actions/checkout@v7
+
+      - name: print env varibales
+        run: echo $MONGO_DB_PASSWORD $MONGO_DB_NAME
+
+      # here we are adding our custom actions
+
+      - name: Load and cache dependencies
+
+        # we have not mentioned our action.yaml because it is always going to search with that file name anyways
+        uses: ./.github/actions/cached-deps
+
+
+      - name: Run testcases
+        continue-on-error: true
+        id: run-tests
+        run: pytest
+
+      - name: upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: |
+            test/test_math_module.py
+
+      - name: This ran
+        run: |
+          echo "This ran something went wrong"
+          echo "This ran this is github context "
+
+  reusable-deploy:
+    needs: [deploy]
+    uses: ./.github/workflows/reusable.yaml
+    with:
+      artifact-name: test-report
+
+  print-deploy-result:
+    needs: [reusable-deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - name: print deploy output
+        run: echo "${{ needs.reusable-deploy.outputs.result }}"
+
+  report:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    container:
+      image: python
+    steps:
+      - name: Output information with container
+        run: |
+          echo "something went wrong"
+          echo " this is github context "
+
+  service-container:
+    needs: [report]
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test_db
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Get code
+        uses: actions/checkout@v7
+
+      # here we are adding our custom actions
+      - name: Load and cache dependencies
+
+        # we have not mentioned our action.yaml because it is always going to search with that file name anyways
+        uses: ./.github/actions/cached-deps
+
+      - name: Run testcases
+        id: run-tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
+        run: pytest

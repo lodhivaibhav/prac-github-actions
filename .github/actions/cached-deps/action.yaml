@@ -1,0 +1,20 @@
+name: "Get and cache dependencies"
+description: 'get the dependencies'
+
+# these are mandatory keys
+runs:
+  # and for composite actions for using key we have to put value as 'composite'
+  # this tells it is composite actions
+  using: 'composite'
+
+  # just add which we want to use
+  steps:
+    - name: Install python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python-version }}
+          
+    - name: Downloading packages
+      run: pip install -r requirements.txt
+      # now shell key we have to provide if we are using run key
+      shell: bash
