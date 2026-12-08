@@ -126,7 +126,7 @@ jobs:
         uses: actions/checkout@v7
       - name: Run custom JS action
         id: deploy
-        uses: ./.github/actions/deploy-s3-script
+        uses: ./.github/actions/deploy-s3-docker
         env:
           AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
           AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}

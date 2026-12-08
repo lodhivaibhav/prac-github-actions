@@ -1,0 +1,31 @@
+
+# Name of the custom GitHub Action
+name: 'Deploy to AWS S3'
+
+# Description of what this action does
+description: 'Deploy a static website via AWS S3.'
+
+# Inputs that users must or can provide when using this action
+inputs:
+  bucket:
+    description: 'The S3 bucket name.'
+    required: true
+
+  bucket-region:
+    description: 'The region of the S3 bucket.'
+    required: false
+    default: 'us-east-1'
+
+  dist-folder:
+    description: 'The folder containing the deployable files.'
+    required: true
+
+# Outputs that this custom action provides
+outputs:
+  website-url:
+    description: 'The URL of the deployed website.'
+
+# Defines how the custom action runs
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
