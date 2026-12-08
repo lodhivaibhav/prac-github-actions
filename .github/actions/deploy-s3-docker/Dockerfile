@@ -1,15 +1,15 @@
 
-# Use Python 3 as the base Docker image
-FROM python:3
+# Use Python 3.12 as the base image
+FROM python:3.12-slim
 
-# Copy requirements.txt from the local directory into the Docker image
+# Copy requirements file
 COPY requirements.txt /requirements.txt
 
-# Install all Python dependencies listed in requirements.txt
-RUN pip install -r requirements.txt
+# Install Python dependencies
+RUN pip install --no-cache-dir -r /requirements.txt
 
-# Copy the deployment Python script into the Docker image
+# Copy deployment script
 COPY deployment.py /deployment.py
 
-# Execute deployment.py when the container starts
+# Execute deployment script
 CMD ["python", "/deployment.py"]
