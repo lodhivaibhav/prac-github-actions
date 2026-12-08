@@ -1,0 +1,11 @@
+
+# deploy to AWS s3
+name: 'Deploy to AWS S3'
+description: 'Deploy a static website via AWS S3.'
+
+runs:
+  # if we are making js action wee have to to use node for using keyword
+  using: 'node16'
+
+  # this is name of the file that should be executed for custom action
+  main: 'main.js'
