@@ -40,7 +40,7 @@ jobs:
           id: publish
           run: echo 'variable_x=PRDO-5136782' >> $GITHUB_OUTPUT
 
-        - name: exporting a variable
+        - name: exporting a variable variable_x
           run: echo ${{steps.publish.outputs.variable_x}}
 
   second-job:
