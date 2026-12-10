@@ -13,6 +13,29 @@ jobs:
         first-job-output: ${{ steps.publish.outputs.variable_x }}
 
       steps:
+        - name: downloading source code
+          uses: actions/checkout@v7
+        - name: print the output if all downloaded files
+          run: ls
+        - name: Install python
+          uses: actions/setup-python@v7
+          with:
+            python-version: '3.13'
+
+        - name: Cache dependencies
+          uses: actions/cache@v3
+          with:
+            path: ~/.cache/pip
+            key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+
+        # now we are downloading packages
+        - name: Downloading packages
+          run: pip install -r requirements.txt
+
+        # run testcase
+        - name: Run testcases
+          run: pytest
+
         - name: setting a variable variable_x
           id: publish
           run: echo 'variable_x=PRDO-5136782' >> $GITHUB_OUTPUT
