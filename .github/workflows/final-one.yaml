@@ -1,0 +1,22 @@
+name: Final Showdown
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+
+jobs:
+  first-job:
+      runs-on: ubuntu-latest
+      outputs:
+
+        first-job-output: ${{ steps.publish.outputs.variable_x }}
+
+      steps:
+        - name: setting a variable variable_x
+          id: publish
+          run: echo 'variable_x=PRDO-5136782' >> $GITHUB_OUTPUT  ';'
+
+        - name: exporting a variable
+          run: echo ${{steps.publish.outputs.variable_x}}
