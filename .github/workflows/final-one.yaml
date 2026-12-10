@@ -10,13 +10,20 @@ jobs:
   first-job:
       runs-on: ubuntu-latest
       outputs:
-
         first-job-output: ${{ steps.publish.outputs.variable_x }}
 
       steps:
         - name: setting a variable variable_x
           id: publish
-          run: echo 'variable_x=PRDO-5136782' >> $GITHUB_OUTPUT  ';'
+          run: echo 'variable_x=PRDO-5136782' >> $GITHUB_OUTPUT
 
         - name: exporting a variable
           run: echo ${{steps.publish.outputs.variable_x}}
+
+  second-job:
+    needs: [first-job]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: fetching variable from different JOB
+        run: echo ${{needs.first-job.outputs.first-job-output}}
