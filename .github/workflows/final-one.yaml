@@ -89,7 +89,7 @@ jobs:
         run: ls
 
       - name: Output variable env name
-        run: echo " @@ ${{ DB_NAME }}, @@ ${{MONGO_DB_PASSWORD}}, @@ ${{MONGO_DB_PASSWORD_CUSTOM}}"
+        run: echo " @@ $DB_NAME, @@ $MONGO_DB_PASSWORD, @@ $MONGO_DB_PASSWORD_CUSTOM"
 
       - name: Output Github context
         run: echo "${{ toJSON(github) }}"
