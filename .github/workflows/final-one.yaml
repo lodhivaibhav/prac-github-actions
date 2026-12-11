@@ -43,14 +43,19 @@ jobs:
         - name: exporting a variable variable_x
           run: echo ${{steps.publish.outputs.variable_x}}
 
-        # so here below we working with artifact
+        - name: generating angular project
+          run: |
+            cd my-angular-app
+            npm run build
+
+        # so here below we-working with artifact
         - name: Upload artifacts
 
           uses: actions/upload-artifact@v4
           with:
-            name: manual-files
+            name: angular-files-dist
             path: |
-              test/test_math_module.py
+              ./my-angular-app/dist/my-angular-app
 
   second-job:
     needs: [first-job]
