@@ -43,6 +43,15 @@ jobs:
         - name: exporting a variable variable_x
           run: echo ${{steps.publish.outputs.variable_x}}
 
+        # so here below we working with artifact
+        - name: Upload artifacts
+
+          uses: actions/upload-artifact@v4
+          with:
+            name: manual-files
+            path: |
+              test/test_math_module.py
+
   second-job:
     needs: [first-job]
     runs-on: ubuntu-latest
