@@ -51,6 +51,7 @@ jobs:
         - name: generating angular project
           run: |
             cd my-angular-app
+            npm ci
             npm run build
 
         # so here below we-working with artifact
