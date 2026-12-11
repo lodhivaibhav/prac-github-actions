@@ -69,10 +69,11 @@ jobs:
   deploy:
     needs: [first-job]
     runs-on: ubuntu-latest
-
+    environment: testing
     env:
       MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORD}}
       MONGO_DB_PASSWORD_CUSTOM: CHECKING
+      TO_DELETE: ${{secrets.TO_DELETE}}
 
     steps:
       - name: fetching variable from different JOB
@@ -89,7 +90,7 @@ jobs:
         run: ls
 
       - name: Output variable env name
-        run: echo " @@ $DB_NAME, @@ $MONGO_DB_PASSWORD, @@ $MONGO_DB_PASSWORD_CUSTOM"
+        run: echo " @@ $DB_NAME, @@ $MONGO_DB_PASSWORD, @@ $MONGO_DB_PASSWORD_CUSTOM, @@ $TO_DELETE"
 
       - name: Output Github context
         run: echo "${{ toJSON(github) }}"
