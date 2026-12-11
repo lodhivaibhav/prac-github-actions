@@ -43,15 +43,15 @@ jobs:
         - name: exporting a variable variable_x
           run: echo ${{steps.publish.outputs.variable_x}}
 
+        - name: Setup Node.js
+          uses: actions/setup-node@v4
+          with:
+            node-version: '22'
+
         - name: generating angular project
           run: |
             cd my-angular-app
             npm run build
-
-        - name: Setup Node.js
-          uses: actions/setup-node@v4
-          with:
-              node-version: '22'
 
         # so here below we-working with artifact
         - name: Upload artifacts
