@@ -48,6 +48,11 @@ jobs:
             cd my-angular-app
             npm run build
 
+        - name: Setup Node.js
+          uses: actions/setup-node@v4
+          with:
+              node-version: '22'
+
         # so here below we-working with artifact
         - name: Upload artifacts
 
