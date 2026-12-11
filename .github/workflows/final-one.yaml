@@ -61,12 +61,23 @@ jobs:
           with:
             name: angular-files-dist
             path: |
-              ./my-angular-app/dist/my-angular-app
+              # this is the path where index.html is there
+              ./my-angular-app/dist/my-angular-app/browser
 
-  second-job:
+  deploy:
     needs: [first-job]
     runs-on: ubuntu-latest
 
     steps:
       - name: fetching variable from different JOB
         run: echo ${{needs.first-job.outputs.first-job-output}}
+
+      - name: Downloading artifact
+        uses: actions/download-artifact@v4
+        # adding some additional configuration
+        with:
+          # name of the artifact that we want to download
+          name: angular-files-dist
+
+      - name: list files from angular-files-dist
+        run: ls
