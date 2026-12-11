@@ -5,6 +5,8 @@ on:
     branches:
       - main
 
+env:
+  DB_NAME: DB_NAME
 
 jobs:
   first-job:
@@ -68,6 +70,10 @@ jobs:
     needs: [first-job]
     runs-on: ubuntu-latest
 
+    env:
+      MONGO_DB_PASSWORD: ${{secrets.MONGO_DB_PASSWORD}}
+      MONGO_DB_PASSWORD_CUSTOM: CHECKING
+
     steps:
       - name: fetching variable from different JOB
         run: echo ${{needs.first-job.outputs.first-job-output}}
@@ -81,3 +87,9 @@ jobs:
 
       - name: list files from angular-files-dist
         run: ls
+
+      - name: Output variable env name
+        run: echo " @@ ${{ DB_NAME }}, @@ ${{MONGO_DB_PASSWORD}}, @@ ${{MONGO_DB_PASSWORD_CUSTOM}}"
+
+      - name: Output Github context
+        run: echo "${{ toJSON(github) }}"
