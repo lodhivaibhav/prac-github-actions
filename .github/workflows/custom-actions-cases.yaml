@@ -120,16 +120,46 @@ jobs:
         run: pytest
 
   deploy-s3:
+
+    # 1. id-token: write allows GitHub Actions to request an OIDC token from GitHub.
+    # 2. This token is used to authenticate with AWS without storing permanent AWS credentials.
+    # 3. contents: read allows the workflow to read repository contents, such as checking out code.
+    # 4. AWS verifies the OIDC token using the IAM Role's trust policy.
+    # 5. After successful verification, AWS STS provides temporary credentials to the workflow.
+
+    permissions:
+      id-token: write
+      contents: read
+
     runs-on: ubuntu-latest
     steps:
       - name: Get code
         uses: actions/checkout@v7
+
+      # OIDC (OpenID Connect) in AWS allows GitHub Actions to securely access AWS resources 
+      # without storing long-term AWS access keys (Access Key ID and Secret Access Key) in GitHub Secrets.
+
+      # 1. In the GitHub Actions YAML, we specify the AWS IAM Role ARN using role-to-assume.
+      # 2. The ARN contains the AWS Account ID and IAM Role name.
+      # 3. GitHub Actions sends its OIDC token to AWS STS (AssumeRoleWithWebIdentity).
+      # 4. AWS STS uses the Account ID and Role ARN to identify the target AWS account and role.
+      # 5. AWS verifies the OIDC token against the IAM Role's trust policy and, if valid, returns temporary credentials.
+      
+      - name: Get AWS permissions
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # this is the arn of the ROLE 
+          role-to-assume: arn:aws:iam::014288922421:role/GitHub-Connect
+          aws-region: ap-south-1
       - name: Run custom JS action
         id: deploy
         uses: ./.github/actions/deploy-s3-docker
-        env:
-          AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
-          AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+        # env:
+
+          # it is not good to store these values
+          # as they will give full access to all services of AWS
+          # AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
+          # AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
         with:
           bucket: 'custom-action-hosting-testing'
           dist-folder: ./dist
