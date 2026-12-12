@@ -20,6 +20,18 @@ jobs:
   #  4. You can access it using ${{ secrets.GITHUB_TOKEN }}.
   #  5. Its permissions are controlled through repository settings or the YAML permissions block.
 
+
+  # Available GitHub Actions permission types
+  
+  # Permission	        What it controls
+  
+
+  # - actions	          Manage workflow runs
+  # - checks	          Manage check runs
+  # - contents	        Read/write repository files
+  # - deployments	      Manage deployments
+  # - issues            Manage issues and labels
+
     permissions:
       issues: read
     runs-on: ubuntu-latest
