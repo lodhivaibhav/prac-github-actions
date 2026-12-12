@@ -180,6 +180,7 @@ jobs:
           # as they will give full access to all services of AWS
           # AWS_ACCESS_KEY_ID: ${{secrets.AWS_ACCESS_KEY_ID}}
           # AWS_SECRET_ACCESS_KEY: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+          
         with:
           bucket: 'custom-action-hosting-testing'
           dist-folder: ./dist
