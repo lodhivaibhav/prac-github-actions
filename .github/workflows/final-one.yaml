@@ -114,7 +114,7 @@ jobs:
 
   re-test-reusable-deploy:
     needs: [ first-job ]
-    
-    uses: .github/workflows/final-one-reusable.yaml
+
+    uses: ./.github/workflows/final-one-reusable.yaml
     with:
       artifact-name: python-test-cases
