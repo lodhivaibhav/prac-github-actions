@@ -94,3 +94,9 @@ jobs:
 
       - name: Output Github context
         run: echo "${{ toJSON(github) }}"
+
+      - name: some error produced
+        run: ech "hello"
+
+      - name: After error
+        run: echo "after error"
