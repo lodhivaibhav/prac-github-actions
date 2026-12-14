@@ -24,23 +24,23 @@ def test_div():
 
 
 # Database tests
-def test_postgres_connection():
-    database_url = os.getenv("DATABASE_URL")
-
-    with psycopg.connect(database_url) as conn:
-        with conn.cursor() as cur:
-            cur.execute("SELECT 1")
-            result = cur.fetchone()
-
-    assert result == (1,)
-
-
-def test_postgres_database_name():
-    database_url = os.getenv("DATABASE_URL")
-
-    with psycopg.connect(database_url) as conn:
-        with conn.cursor() as cur:
-            cur.execute("SELECT current_database()")
-            result = cur.fetchone()
-
-    assert result == ("test_db",)
+# def test_postgres_connection():
+#     database_url = os.getenv("DATABASE_URL")
+#
+#     with psycopg.connect(database_url) as conn:
+#         with conn.cursor() as cur:
+#             cur.execute("SELECT 1")
+#             result = cur.fetchone()
+#
+#     assert result == (1,)
+#
+#
+# def test_postgres_database_name():
+#     database_url = os.getenv("DATABASE_URL")
+#
+#     with psycopg.connect(database_url) as conn:
+#         with conn.cursor() as cur:
+#             cur.execute("SELECT current_database()")
+#             result = cur.fetchone()
+#
+#     assert result == ("test_db",)

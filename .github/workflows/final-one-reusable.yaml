@@ -35,8 +35,9 @@ jobs:
       - name: List files
         run: ls
 
-      - name: Downloading pytest
-        run: pip install pytest
+      # now we are downloading packages
+      - name: Downloading packages
+        run: pip install -r requirements.txt
 
       - name: Run testcases for python
         run: pytest

@@ -72,7 +72,7 @@ jobs:
           with:
             name: python-test-cases
             path: |
-              ./test
+              ./*
 
   deploy:
     needs: [first-job]
