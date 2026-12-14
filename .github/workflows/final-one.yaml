@@ -134,6 +134,10 @@ jobs:
 #    needs: [ report ]
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write
+      contents: read
+
     services:
       postgres:
         image: postgres:16
