@@ -1,0 +1,46 @@
+name: Reusable Final one Deploy
+
+# by this now it can be called from other workflow ( ** workflow_call )
+on:
+  workflow_call:
+    inputs:
+      artifact-name:
+        description: The name of the deployable artifact file
+        required: true
+        type: string
+
+    # here we can add output
+#    outputs:
+#      result:
+#        description: The result of the deployment operation
+#        value: ${{ jobs.deploy.outputs.outcome }}
+
+
+jobs:
+  deploy:
+    outputs:
+      # set-result: is the name of the id that we have defined
+      # step-result is an output variable created by a previous step named set-result
+      outcome: ${{steps.set-result.outputs.step-result}}
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: Downloading artifact
+
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{inputs.artifact-name}}
+
+      # in the next step we have printed the files we have downloaded
+      - name: List files
+        run: ls
+
+      - name: Downloading pytest
+        run: pip install pytest
+
+      - name: Run testcases for python
+        run: pytest
+
+#      - name: set output result
+#        id: set-result
+#        run: echo "step-result=success" >> $GITHUB_OUTPUT

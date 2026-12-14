@@ -66,6 +66,14 @@ jobs:
               # this is the path where index.html is there
               ./my-angular-app/dist/my-angular-app/browser
 
+        # so here below we-working with python artifact
+        - name: Upload artifacts
+          uses: actions/upload-artifact@v4
+          with:
+            name: python-test-cases
+            path: |
+              ./test
+
   deploy:
     needs: [first-job]
     runs-on: ubuntu-latest
@@ -100,5 +108,13 @@ jobs:
         continue-on-error: true
 
       - name: After error
-#        if: failure()
+        # if: failure()
         run: echo "after error"
+
+
+  re-test-reusable-deploy:
+    needs: [ first-job ]
+    runs-on: ubuntu-latest
+    uses: .github/workflows/final-one-reusable.yaml
+    with:
+      artifact-name: python-test-cases
