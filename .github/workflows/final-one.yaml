@@ -157,3 +157,11 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
         run: pytest
+
+      - name: Load and cache dependencies Final
+
+        id: cache-deps
+
+        uses: ./.github/actions/cached-deps
+        with:
+          caching: 'false'
