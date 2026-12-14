@@ -123,6 +123,37 @@ jobs:
   print-deploy-result:
     needs: [ re-test-reusable-deploy ]
     runs-on: ubuntu-latest
+    container:
+      image: python
     steps:
       - name: print deploy output
         run: echo "${{ needs.re-test-reusable-deploy.outputs.result }}"
+
+
+  service-container:
+    needs: [ report ]
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: test_db
+        ports:
+          - 5432:5432
+
+    steps:
+
+      - name: Get code
+        uses: actions/checkout@v7
+
+      - name: Downloading packages
+        run: pip install -r requirements.txt
+
+      - name: Run testcases
+        id: run-tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
+        run: pytest

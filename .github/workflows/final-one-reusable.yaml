@@ -39,8 +39,8 @@ jobs:
       - name: Downloading packages
         run: pip install -r requirements.txt
 
-      - name: Run testcases for python
-        run: pytest
+#      - name: Run testcases for python
+#        run: pytest
 
       - name: set output result
         id: set-result
