@@ -10,10 +10,10 @@ on:
         type: string
 
     # here we can add output
-#    outputs:
-#      result:
-#        description: The result of the deployment operation
-#        value: ${{ jobs.deploy.outputs.outcome }}
+    outputs:
+      result:
+        description: The result of the deployment operation
+        value: ${{ jobs.deploy.outputs.outcome }}
 
 
 jobs:
@@ -42,6 +42,6 @@ jobs:
       - name: Run testcases for python
         run: pytest
 
-#      - name: set output result
-#        id: set-result
-#        run: echo "step-result=success" >> $GITHUB_OUTPUT
+      - name: set output result
+        id: set-result
+        run: echo "step-result=success@123" >> $GITHUB_OUTPUT

@@ -118,3 +118,11 @@ jobs:
     uses: ./.github/workflows/final-one-reusable.yaml
     with:
       artifact-name: python-test-cases
+
+
+  print-deploy-result:
+    needs: [ re-test-reusable-deploy ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: print deploy output
+        run: echo "${{ needs.re-test-reusable-deploy.outputs.result }}"
