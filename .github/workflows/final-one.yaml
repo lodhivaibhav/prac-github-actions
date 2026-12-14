@@ -166,6 +166,13 @@ jobs:
         with:
           caching: 'false'
 
+      - name: Get AWS permissions
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # this is the arn of the ROLE
+          role-to-assume: arn:aws:iam::014288922421:role/GitHub-Connect
+          aws-region: ap-south-1
+
       - name: Run custom JS action - FINAL ONE
         id: deploy
         uses: ./.github/actions/deploy-s3-docker
