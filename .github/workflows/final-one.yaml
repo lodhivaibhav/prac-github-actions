@@ -97,6 +97,8 @@ jobs:
 
       - name: some error produced
         run: ech "hello"
+        continue-on-error: true
 
       - name: After error
+        if: failure()
         run: echo "after error"
