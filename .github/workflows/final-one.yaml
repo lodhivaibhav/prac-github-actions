@@ -131,7 +131,7 @@ jobs:
 
 
   service-container:
-    needs: [ report ]
+#    needs: [ report ]
     runs-on: ubuntu-latest
 
     services:
