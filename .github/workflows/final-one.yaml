@@ -158,7 +158,7 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/test_db
         run: pytest
 
-      - name: Load and cache dependencies Final
+      - name: Load and cache dependencies Final Composite Actions
 
         id: cache-deps
 
