@@ -15,3 +15,9 @@ jobs:
     uses: lodhivaibhav/shared-workflows/.github/workflows/python-linter.yaml@v3
     with:
       version_file: "requirements.txt"
+
+
+  check:
+    uses: lodhivaibhav/shared-workflows/.github/workflows/python-checks.yaml@v3
+    with:
+      version_file: "requirements.txt"
