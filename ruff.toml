@@ -1,0 +1,13 @@
+lint.select = ["E", "F", "I", "G", "LOG"]
+line-length = 120
+lint.ignore = ["F403", "F405"]
+exclude = ["alembic", "frontend_types"]
+
+# Enable the formatter to handle line wrapping
+[format]
+skip-magic-trailing-comma = false  # Important for proper line breaking
+
+[lint.isort]
+combine-as-imports = true
+force-single-line = false
+order-by-type = false
