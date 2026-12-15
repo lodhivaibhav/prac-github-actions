@@ -21,3 +21,14 @@ jobs:
     uses: lodhivaibhav/shared-workflows/.github/workflows/python-checks.yaml@v3
     with:
       version_file: "requirements.txt"
+
+
+  unit-tests:
+    uses: lodhivaibhav/shared-workflows/.github/workflows/python-unit-tests.yaml@v3
+    permissions:
+      id-token: write
+      contents: read
+    with:
+      use_codeartifact: true
+      use_uv: false
+      database_port: 5432
