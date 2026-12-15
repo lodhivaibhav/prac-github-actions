@@ -8,6 +8,6 @@ jobs:
   lint:
 #    uses: platacapital/sokin-shared-workflows/.github/workflows/python-linter.yaml@v3
 #    https://github.com/lodhivaibhav/shared-workflows/python-linter.yaml@v3
-    uses: lodhivaibhav/shared-workflows/python-linter.yaml@v3
+    uses: lodhivaibhav/shared-workflows/.github/workflows/python-linter.yaml@v3
     with:
       version_file: "requirements.txt"
