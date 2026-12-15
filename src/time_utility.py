@@ -1,18 +1,20 @@
-
-
 import time
+
 
 # Function to display current time
 def current_time():
     print("\nCurrent Time:", time.strftime("%H:%M:%S"))
 
+
 # Function to display current date
 def current_date():
     print("\nCurrent Date:", time.strftime("%d-%m-%Y"))
 
+
 # Function to display day
 def current_day():
     print("\nCurrent Day:", time.strftime("%A"))
+
 
 # Function to create a countdown
 def countdown(seconds):
@@ -25,6 +27,7 @@ def countdown(seconds):
 
     print("Time's Up!")
 
+
 # Function to create a stopwatch
 def stopwatch():
     input("Press Enter to start stopwatch...")
@@ -36,6 +39,7 @@ def stopwatch():
     elapsed = end - start
     print("Elapsed Time:", round(elapsed, 2), "seconds")
 
+
 # Function to display menu
 def display_menu():
     print("\n===== TIME UTILITY =====")
@@ -45,6 +49,7 @@ def display_menu():
     print("4. Countdown Timer")
     print("5. Stopwatch")
     print("6. Exit")
+
 
 # Main function
 def main():
@@ -81,6 +86,7 @@ def main():
 
         else:
             print("Invalid choice! Try again.")
+
 
 # Program execution
 if __name__ == "__main__":

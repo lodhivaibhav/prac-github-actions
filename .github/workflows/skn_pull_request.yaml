@@ -3,11 +3,15 @@ name: PR Workflow
 on:
   pull_request:
   workflow_dispatch:
-# this is last try
+
 jobs:
   lint:
-#    uses: platacapital/sokin-shared-workflows/.github/workflows/python-linter.yaml@v3
-#    https://github.com/lodhivaibhav/shared-workflows/python-linter.yaml@v3
+
+#    ruff format --check = check only, don't edit.
+#    Exit 1 = files need formatting → CI fails on purpose.
+#    Fix: ruff format <files>, commit, push.
+#    Workflow call worked; failure is formatting, not Access/@v3.
+
     uses: lodhivaibhav/shared-workflows/.github/workflows/python-linter.yaml@v3
     with:
       version_file: "requirements.txt"
