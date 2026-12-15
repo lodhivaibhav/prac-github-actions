@@ -1,4 +1,5 @@
 
+
 import time
 
 # Function to display current time
