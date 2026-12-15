@@ -3,6 +3,7 @@ import time
 
 # Function to display current time
 def current_time():
+    """this should work"""
     print("\nCurrent Time:", time.strftime("%H:%M:%S"))
 
 
