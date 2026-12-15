@@ -4,6 +4,7 @@ import psycopg
 
 
 def test_add():
+    """a test for add"""
     result = 2 + 4
     assert result == 6
 
