@@ -27,7 +27,7 @@ def test_div():
 
 # Database tests
 def test_postgres_connection():
-    database_url = os.getenv("DATABASE_URL")
+    database_url = os.environ["DATABASE_URL"]
 
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
@@ -38,7 +38,7 @@ def test_postgres_connection():
 
 
 def test_postgres_database_name():
-    database_url = os.getenv("DATABASE_URL")
+    database_url = os.environ["DATABASE_URL"]
 
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
