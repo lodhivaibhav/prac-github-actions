@@ -101,9 +101,7 @@ jobs:
 
   generate-openapi:
     uses: lodhivaibhav/shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
-#    permissions:
-#      id-token: write
-#      contents: read
+
     with:
       use_codeartifact: true
       generate_command: "python -m frontend_types.generate_open_api_spec"
