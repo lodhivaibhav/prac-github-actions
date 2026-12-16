@@ -1,4 +1,7 @@
 pytest
 sqlalchemy
 psycopg[binary]
+fastapi
+uvicorn
+httpx
 ruff==0.14.9

@@ -32,3 +32,79 @@ jobs:
       use_codeartifact: true
       use_uv: false
       database_port: 5432
+#
+#
+#  OpenAPI + FastAPI — quick notes
+#  ===============================
+#
+#  What OpenAPI is
+#  ---------------
+#  A JSON/YAML description of an HTTP API's CONTRACT:
+#    - endpoints (path + method)
+#    - requests (body, query/path params, headers)
+#    - responses (status codes + shapes)
+#    - models (field types), auth, servers
+#  NOT included: business logic, DB tables, internal code.
+#
+#  Structure of openapi.json
+#  -------------------------
+#  openapi     spec version (3.1.0)
+#  info        title, description, version of the API
+#  paths       every endpoint -> HTTP method -> details
+#  components  reusable pieces (mostly schemas)
+#
+#  Inside one endpoint (paths./calculator/add.post)
+#  ------------------------------------------------
+#  tags         grouping in docs
+#  summary      short label
+#  operationId  unique ID (used for generated client names)
+#  requestBody  what the client sends
+#  responses    what comes back, per status code
+#
+#  $ref
+#  ----
+#  "$ref": "#/components/schemas/OperandsRequest"
+#  = pointer to a shared definition, not a copy.
+#
+#  Editor "{ 1 key }" / "{ 4 keys }"
+#  ---------------------------------
+#  Just the editor showing how many keys are in a collapsed object.
+#  - Under a path: the key = HTTP method (get / post).
+#  - Under a schema: properties, type, required, title.
+#
+#  Where things come from (FastAPI)
+#  --------------------------------
+#  @app.post("/calculator/add")        -> paths./calculator/add.post
+#  body: OperandsRequest               -> requestBody
+#  response_model=CalculationResponse  -> 200 response schema
+#  Field(..., description=...)         -> description/examples in schema
+#  responses={400: { ... } }              -> extra response you declare
+#
+#  422 Validation Error
+#  --------------------
+#  Added AUTOMATICALLY by FastAPI for any endpoint with validated input.
+#  HTTPValidationError / ValidationError schemas are FastAPI built-ins.
+#  You only write 400 yourself (HTTPException + responses=...).
+#
+#  Generate the spec
+#  -----------------
+#  python -m frontend_types.generate_open_api_spec
+#  - -m = run a module by import name (dots = folders, no .py)
+#  - Run from repo root so `from src.main import app` works.
+#  Or: uvicorn src.main:app  ->  /openapi.json, /docs
+#
+#  Why it's useful
+#  ---------------
+#  Docs (Swagger/Redoc), client SDK generation, gateway validation
+#  (e.g. Cloudflare), contract tests, spotting breaking changes in CI.
+
+
+  generate-openapi:
+    uses: platacapital/sokin-shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
+#    permissions:
+#      id-token: write
+#      contents: read
+    with:
+      use_codeartifact: true
+      generate_command: "python -m frontend_types.generate_open_api_spec"
+      artifact_name: openapi-source
