@@ -108,3 +108,27 @@ jobs:
       use_codeartifact: true
       generate_command: "python -m frontend_types.generate_open_api_spec"
       artifact_name: openapi-source
+
+
+
+  mypy:
+    runs-on: ubuntu-latest
+    if: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Get changed Python files
+        id: changed-files
+        run: |
+          CHANGED_FILES=$(git diff --name-only --diff-filter=ACMR origin/${{ github.base_ref }}...HEAD -- '*.py' | tr '\n' ' ')
+          echo "files=$CHANGED_FILES" >> $GITHUB_OUTPUT
+      - name: Run mypy on changed files
+        if: steps.changed-files.outputs.files != ''
+        run: mypy --config-file mypy.ini ${{ steps.changed-files.outputs.files }}

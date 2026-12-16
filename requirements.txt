@@ -5,3 +5,4 @@ fastapi
 uvicorn
 httpx2
 ruff==0.14.9
+mypy==1.19.1
