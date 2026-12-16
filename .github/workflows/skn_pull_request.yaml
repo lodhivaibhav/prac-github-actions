@@ -102,6 +102,7 @@ jobs:
   generate-openapi:
     uses: lodhivaibhav/shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
     permissions:
+      id-token: write
       contents: read
     with:
       use_codeartifact: true
