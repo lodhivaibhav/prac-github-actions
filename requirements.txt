@@ -3,5 +3,5 @@ sqlalchemy
 psycopg[binary]
 fastapi
 uvicorn
-httpx
+httpx2
 ruff==0.14.9
