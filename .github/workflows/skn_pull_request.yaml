@@ -100,7 +100,7 @@ jobs:
 
 
   generate-openapi:
-    uses: platacapital/sokin-shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
+    uses: lodhivaibhav/shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
 #    permissions:
 #      id-token: write
 #      contents: read
