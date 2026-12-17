@@ -9,6 +9,7 @@ def current_time():
 
 # Function to display current date
 def current_date():
+    """this should work"""
     print("\nCurrent Date:", time.strftime("%d-%m-%Y"))
 
 
