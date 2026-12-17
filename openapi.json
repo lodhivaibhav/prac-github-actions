@@ -1,0 +1,443 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Practice Utilities API",
+    "description": "FastAPI app wrapping the time utility and decimal calculator, used to practise OpenAPI generation.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health check",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/time": {
+      "get": {
+        "tags": [
+          "time"
+        ],
+        "summary": "Current time",
+        "operationId": "get_current_time_time_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/date": {
+      "get": {
+        "tags": [
+          "time"
+        ],
+        "summary": "Current date",
+        "operationId": "get_current_date_date_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/day": {
+      "get": {
+        "tags": [
+          "time"
+        ],
+        "summary": "Current day name",
+        "operationId": "get_current_day_day_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DayResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calculator/add": {
+      "post": {
+        "tags": [
+          "calculator"
+        ],
+        "summary": "Add two numbers",
+        "operationId": "add_calculator_add_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperandsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calculator/subtract": {
+      "post": {
+        "tags": [
+          "calculator"
+        ],
+        "summary": "Subtract b from a",
+        "operationId": "subtract_calculator_subtract_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperandsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calculator/multiply": {
+      "post": {
+        "tags": [
+          "calculator"
+        ],
+        "summary": "Multiply two numbers",
+        "operationId": "multiply_calculator_multiply_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperandsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calculator/divide": {
+      "post": {
+        "tags": [
+          "calculator"
+        ],
+        "summary": "Divide a by b",
+        "operationId": "divide_calculator_divide_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperandsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalculationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Division by zero"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalculationResponse": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "title": "Operation",
+            "description": "Operation that was performed",
+            "examples": [
+              "addition"
+            ]
+          },
+          "a": {
+            "type": "number",
+            "title": "A"
+          },
+          "b": {
+            "type": "number",
+            "title": "B"
+          },
+          "result": {
+            "type": "number",
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operation",
+          "a",
+          "b",
+          "result"
+        ],
+        "title": "CalculationResponse"
+      },
+      "DateResponse": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date",
+            "description": "Current date (DD-MM-YYYY)",
+            "examples": [
+              "16-12-2026"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "date"
+        ],
+        "title": "DateResponse"
+      },
+      "DayResponse": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "title": "Day",
+            "description": "Current day name",
+            "examples": [
+              "Wednesday"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "DayResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "examples": [
+              "ok"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "OperandsRequest": {
+        "properties": {
+          "a": {
+            "type": "number",
+            "title": "A",
+            "description": "First number",
+            "examples": [
+              10.5
+            ]
+          },
+          "b": {
+            "type": "number",
+            "title": "B",
+            "description": "Second number",
+            "examples": [
+              2
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "OperandsRequest"
+      },
+      "TimeResponse": {
+        "properties": {
+          "time": {
+            "type": "string",
+            "title": "Time",
+            "description": "Current time (HH:MM:SS)",
+            "examples": [
+              "14:30:05"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "time"
+        ],
+        "title": "TimeResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
