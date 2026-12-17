@@ -19,219 +19,228 @@ jobs:
         id: release
         uses: lodhivaibhav/shared-workflows/.github/actions/release@v1
 
-  publish-types:
-    needs: [make-release]
-    permissions:
-      id-token: write
-      contents: read
-    uses: platacapital/sokin-shared-workflows/.github/workflows/backend-types-codeartifact.yaml@v3
-    with:
-      version-tag: ${{ needs.make-release.outputs.version }}
 
-  build-image:
-    needs: [make-release]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    strategy:
-      matrix:
-        config:
-          - { dockerfile: 'Dockerfile', image_tag_prefix: 'main' }
-          - { dockerfile: 'Dockerfile-Cognito-PostConfirmation', image_tag_prefix: 'cognitopost' }
-          - { dockerfile: 'Dockerfile-Cognito-PreSignUp', image_tag_prefix: 'cognitopre' }
-          - { dockerfile: 'Dockerfile-checkUnmatchedWalletBalancesFunction', image_tag_prefix: 'checkUnmatchedWalletBalancesFunction' }
-          - { dockerfile: 'Dockerfile-sokinPayRequestReminderFunction', image_tag_prefix: 'sokinPayRequestReminderFunction' }
-          - { dockerfile: 'Dockerfile-migrateFunction', image_tag_prefix: 'migrateFunction' }
-    uses: platacapital/sokin-shared-workflows/.github/workflows/docker-build.yaml@v3
-    with:
-      dockerfile: ${{ matrix.config.dockerfile }}
-      image_tag: "${{ needs.make-release.outputs.version }}-${{ matrix.config.image_tag_prefix }}"
-      use_codeartifact: true
-      use_uv: false
 
-  generate-openapi:
-    needs: [make-release]
-    permissions:
-      id-token: write
-      contents: read
-    uses: platacapital/sokin-shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
-    with:
-      use_codeartifact: true
-      generate_command: "python -m frontend_types.generate_open_api_spec"
-      artifact_name: "openapi-source-${{ needs.make-release.outputs.version }}"
+#  publish-types:
+#    needs: [make-release]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/backend-types-codeartifact.yaml@v3
+#    with:
+#      version-tag: ${{ needs.make-release.outputs.version }}
+#
+#  build-image:
+#    needs: [make-release]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    strategy:
+#      matrix:
+#        config:
+#          - { dockerfile: 'Dockerfile', image_tag_prefix: 'main' }
+#          - { dockerfile: 'Dockerfile-Cognito-PostConfirmation', image_tag_prefix: 'cognitopost' }
+#          - { dockerfile: 'Dockerfile-Cognito-PreSignUp', image_tag_prefix: 'cognitopre' }
+#          - { dockerfile: 'Dockerfile-checkUnmatchedWalletBalancesFunction', image_tag_prefix: 'checkUnmatchedWalletBalancesFunction' }
+#          - { dockerfile: 'Dockerfile-sokinPayRequestReminderFunction', image_tag_prefix: 'sokinPayRequestReminderFunction' }
+#          - { dockerfile: 'Dockerfile-migrateFunction', image_tag_prefix: 'migrateFunction' }
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/docker-build.yaml@v3
+#    with:
+#      dockerfile: ${{ matrix.config.dockerfile }}
+#      image_tag: "${{ needs.make-release.outputs.version }}-${{ matrix.config.image_tag_prefix }}"
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  generate-openapi:
+#    needs: [make-release]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/python-openapi-generate.yaml@v3
+#    with:
+#      use_codeartifact: true
+#      generate_command: "python -m frontend_types.generate_open_api_spec"
+#      artifact_name: "openapi-source-${{ needs.make-release.outputs.version }}"
+#
+#  openapi-schema:
+#    needs: [make-release, generate-openapi]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/openapi-cloudflare.yaml@v3
+#    with:
+#      spec_artifact_name: "openapi-source-${{ needs.make-release.outputs.version }}"
+#      server_url: "https://api.sokin.com"
+#      artifact_name: "openapi-specs-${{ needs.make-release.outputs.version }}"
+#
+#  deploy-dev-main:
+#    needs: [make-release, build-image]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: dev
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: true
+#      migrate_function_name: migrateFunctionV2
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-dev-workers:
+#    needs: [make-release, build-image]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: dev
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: false
+#      config: serverless-workers.yaml
+#      use_codeartifact: true
+#      use_uv: false
 
-  openapi-schema:
-    needs: [make-release, generate-openapi]
-    permissions:
-      id-token: write
-      contents: read
-    uses: platacapital/sokin-shared-workflows/.github/workflows/openapi-cloudflare.yaml@v3
-    with:
-      spec_artifact_name: "openapi-source-${{ needs.make-release.outputs.version }}"
-      server_url: "https://api.sokin.com"
-      artifact_name: "openapi-specs-${{ needs.make-release.outputs.version }}"
 
-  deploy-dev-main:
-    needs: [make-release, build-image]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: dev
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: true
-      migrate_function_name: migrateFunctionV2
-      use_codeartifact: true
-      use_uv: false
 
-  deploy-dev-workers:
-    needs: [make-release, build-image]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: dev
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: false
-      config: serverless-workers.yaml
-      use_codeartifact: true
-      use_uv: false
 
   # Runs after the workers stack (not in parallel): the ZeroHash withdrawal/participant queues move
   # from serverless-workers.yaml into this stack, so workers must drop them before workers-2 recreates them.
-  deploy-dev-workers-2:
-    needs: [make-release, build-image]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: dev
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: false
-      config: serverless-workers-2.yaml
-      use_codeartifact: true
-      use_uv: false
 
-  deploy-uat-main:
-    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: uat
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: ${{ !contains(github.event.head_commit.message, '[skip-migrations]') }}
-      migrate_function_name: migrateFunctionV2
-      use_codeartifact: true
-      use_uv: false
 
-  deploy-uat-workers:
-    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: uat
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: false
-      config: serverless-workers.yaml
-      use_codeartifact: true
-      use_uv: false
 
-  deploy-uat-workers-2:
-    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: uat
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: false
-      config: serverless-workers-2.yaml
-      use_codeartifact: true
-      use_uv: false
 
-  deploy-prod-main:
-    needs: [make-release, deploy-uat-main, deploy-uat-workers, deploy-uat-workers-2]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: prod
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: ${{ !contains(github.event.head_commit.message, '[skip-migrations]') }}
-      migrate_function_name: migrateFunctionV2
-      use_codeartifact: true
-      use_uv: false
-
-  deploy-prod-workers:
-    needs: [make-release, deploy-uat-main, deploy-uat-workers, deploy-uat-workers-2]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: prod
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: false
-      config: serverless-workers.yaml
-      use_codeartifact: true
-      use_uv: false
-
-  deploy-prod-workers-2:
-    needs: [make-release, deploy-uat-main, deploy-uat-workers, deploy-uat-workers-2]
-    permissions:
-      id-token: write
-      contents: read
-    secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-    with:
-      stage: prod
-      imageTag: ${{ needs.make-release.outputs.version }}
-      run_migrations: false
-      config: serverless-workers-2.yaml
-      use_codeartifact: true
-      use_uv: false
-
-  notify-prod-deploy:
-    runs-on: ubuntu-latest
-    needs: [make-release, deploy-prod-main, deploy-prod-workers, deploy-prod-workers-2]
-    steps:
-      - name: Notify Slack
-        uses: slackapi/slack-github-action@v2.0.0-rc.3
-        with:
-          method: chat.postMessage
-          token: ${{ secrets.SLACK_BOT_TOKEN }}
-          payload: |
-            channel: ${{ secrets.SLACK_CHANNEL_ID }}
-            blocks:
-              - type: section
-                text:
-                  type: mrkdwn
-                  text: ":rocket: *Production deployed*"
-              - type: section
-                fields:
-                  - type: mrkdwn
-                    text: "*Service:*\n${{ vars.SERVICE_NAME }}"
-                  - type: mrkdwn
-                    text: "*Version:*\n`${{ needs.make-release.outputs.version }}`"
-              - type: context
-                elements:
-                  - type: mrkdwn
-                    text: "Triggered by ${{ github.actor }} in ${{ github.repository }} @ ${{ github.ref_name }}"
+#  deploy-dev-workers-2:
+#    needs: [make-release, build-image]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: dev
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: false
+#      config: serverless-workers-2.yaml
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-uat-main:
+#    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: uat
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: ${{ !contains(github.event.head_commit.message, '[skip-migrations]') }}
+#      migrate_function_name: migrateFunctionV2
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-uat-workers:
+#    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: uat
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: false
+#      config: serverless-workers.yaml
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-uat-workers-2:
+#    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: uat
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: false
+#      config: serverless-workers-2.yaml
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-prod-main:
+#    needs: [make-release, deploy-uat-main, deploy-uat-workers, deploy-uat-workers-2]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: prod
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: ${{ !contains(github.event.head_commit.message, '[skip-migrations]') }}
+#      migrate_function_name: migrateFunctionV2
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-prod-workers:
+#    needs: [make-release, deploy-uat-main, deploy-uat-workers, deploy-uat-workers-2]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: prod
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: false
+#      config: serverless-workers.yaml
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  deploy-prod-workers-2:
+#    needs: [make-release, deploy-uat-main, deploy-uat-workers, deploy-uat-workers-2]
+#    permissions:
+#      id-token: write
+#      contents: read
+#    secrets: inherit
+#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+#    with:
+#      stage: prod
+#      imageTag: ${{ needs.make-release.outputs.version }}
+#      run_migrations: false
+#      config: serverless-workers-2.yaml
+#      use_codeartifact: true
+#      use_uv: false
+#
+#  notify-prod-deploy:
+#    runs-on: ubuntu-latest
+#    needs: [make-release, deploy-prod-main, deploy-prod-workers, deploy-prod-workers-2]
+#    steps:
+#      - name: Notify Slack
+#        uses: slackapi/slack-github-action@v2.0.0-rc.3
+#        with:
+#          method: chat.postMessage
+#          token: ${{ secrets.SLACK_BOT_TOKEN }}
+#          payload: |
+#            channel: ${{ secrets.SLACK_CHANNEL_ID }}
+#            blocks:
+#              - type: section
+#                text:
+#                  type: mrkdwn
+#                  text: ":rocket: *Production deployed*"
+#              - type: section
+#                fields:
+#                  - type: mrkdwn
+#                    text: "*Service:*\n${{ vars.SERVICE_NAME }}"
+#                  - type: mrkdwn
+#                    text: "*Version:*\n`${{ needs.make-release.outputs.version }}`"
+#              - type: context
+#                elements:
+#                  - type: mrkdwn
+#                    text: "Triggered by ${{ github.actor }} in ${{ github.repository }} @ ${{ github.ref_name }}"
