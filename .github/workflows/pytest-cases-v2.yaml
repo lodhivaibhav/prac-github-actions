@@ -3,7 +3,7 @@ name: Testing with Environment variables and using reusable workflow
 on: 
   push:
     branches:
-      - main
+#      - main
       - dev
 
 # here we are providing the env variables

@@ -30,27 +30,29 @@ jobs:
 #    with:
 #      version-tag: ${{ needs.make-release.outputs.version }}
 #
-#  build-image:
-#    needs: [make-release]
-#    permissions:
-#      id-token: write
-#      contents: read
-#    secrets: inherit
-#    strategy:
-#      matrix:
-#        config:
-#          - { dockerfile: 'Dockerfile', image_tag_prefix: 'main' }
+#
+  build-image:
+    needs: [make-release]
+    permissions:
+      id-token: write
+      contents: read
+    secrets: inherit
+    strategy:
+      matrix:
+        config:
+          - { dockerfile: 'Dockerfile', image_tag_prefix: 'main' }
 #          - { dockerfile: 'Dockerfile-Cognito-PostConfirmation', image_tag_prefix: 'cognitopost' }
 #          - { dockerfile: 'Dockerfile-Cognito-PreSignUp', image_tag_prefix: 'cognitopre' }
 #          - { dockerfile: 'Dockerfile-checkUnmatchedWalletBalancesFunction', image_tag_prefix: 'checkUnmatchedWalletBalancesFunction' }
 #          - { dockerfile: 'Dockerfile-sokinPayRequestReminderFunction', image_tag_prefix: 'sokinPayRequestReminderFunction' }
 #          - { dockerfile: 'Dockerfile-migrateFunction', image_tag_prefix: 'migrateFunction' }
-#    uses: platacapital/sokin-shared-workflows/.github/workflows/docker-build.yaml@v3
-#    with:
-#      dockerfile: ${{ matrix.config.dockerfile }}
-#      image_tag: "${{ needs.make-release.outputs.version }}-${{ matrix.config.image_tag_prefix }}"
-#      use_codeartifact: true
-#      use_uv: false
+    uses: lodhivaibhav/shared-workflows/.github/workflows/docker-build.yaml@v3
+    with:
+      dockerfile: ${{ matrix.config.dockerfile }}
+      image_tag: "${{ needs.make-release.outputs.version }}-${{ matrix.config.image_tag_prefix }}"
+      use_codeartifact: true
+      use_uv: false
+#
 #
 #  generate-openapi:
 #    needs: [make-release]

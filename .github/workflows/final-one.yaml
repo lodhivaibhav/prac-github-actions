@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
+#      - main
+      - dev
 
 env:
   DB_NAME: DB_NAME

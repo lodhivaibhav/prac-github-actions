@@ -4,7 +4,7 @@ name: Testing with custom actions
 on:
   push:
     branches:
-      - main
+#      - main
       - dev
 
 env:
