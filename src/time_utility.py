@@ -15,6 +15,7 @@ def current_date():
 
 # Function to display day
 def current_day():
+    """this should work current_day"""
     print("\nCurrent Day:", time.strftime("%A"))
 
 
