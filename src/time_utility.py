@@ -21,6 +21,7 @@ def current_day():
 
 # Function to create a countdown
 def countdown(seconds):
+    """this should work countdown"""
     print("\nCountdown Started!")
 
     while seconds > 0:
