@@ -110,7 +110,57 @@ jobs:
       artifact_name: openapi-source
 
 
-
+#  mypy — quick notes
+#  ==================
+#
+#  What mypy is
+#  ------------
+#  A static type checker for Python. It reads type hints WITHOUT running the code
+#  and reports type mistakes.
+#
+#    def add(a: int, b: int) -> int:
+#        return a + b
+#
+#    add("2", 3)          # mypy error: str is not int
+#    x: str = add(1, 2)   # mypy error: int assigned to str
+#
+#  Ruff checks style / lint rules.
+#  mypy checks whether types fit together (wrong argument type, value may be None, etc.).
+#
+#  Why this job exists
+#  -------------------
+#  Catch type errors in a PR before merge.
+#  Only changed .py files are checked, so old untyped code does not fail the PR.
+#
+#  What this workflow does
+#  -----------------------
+#  1. fetch-depth: 0
+#     Full git history, so git diff can compare against the base branch.
+#
+#  2. pip install -r requirements.txt
+#     Installs project packages so mypy can read their types.
+#     If a package is missing, mypy treats it as Any and may miss errors.
+#
+#  3. git diff --name-only --diff-filter=ACMR origin/<base>...HEAD -- '*.py'
+#     Lists Python files that were Added, Copied, Modified or Renamed in this PR.
+#     Deleted files are skipped. '*.py' = any folder.
+#
+#  4. mypy --config-file mypy.ini <those files>
+#     Type-checks only those files, using rules in mypy.ini.
+#     Skipped if the PR changed no .py files.
+#
+#  Example mypy error
+#  ------------------
+#    database_url = os.getenv("DATABASE_URL")   # type: str | None
+#    psycopg.connect(database_url)              # expects str
+#    # error: Argument has incompatible type "str | None"; expected "str"
+#
+#  Fix: os.environ["DATABASE_URL"]  (always a str, or KeyError if missing)
+#
+#  Run locally
+#  -----------
+#    pip install mypy
+#    mypy --config-file mypy.ini
   mypy:
     runs-on: ubuntu-latest
 
