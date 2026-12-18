@@ -34,6 +34,7 @@ def countdown(seconds):
 
 # Function to create a stopwatch
 def stopwatch():
+    """this should stopwatch"""
     input("Press Enter to start stopwatch...")
     start = time.time()
 
