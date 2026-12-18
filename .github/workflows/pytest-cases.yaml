@@ -18,6 +18,12 @@ on:
     # this means when branch is opened
     types:
       - opened
+    branches:
+      #      - main
+      # this covers like dev-v1, dev-v2...
+      - 'dev-*'
+      # this covers like this also dev-v1/v2, dev-v1/v2/v3
+      - 'dev-**'
 
   # we can add it like this without mentiong any value to it
   workflow_dispatch:
