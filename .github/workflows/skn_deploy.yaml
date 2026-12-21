@@ -76,21 +76,21 @@ jobs:
 #      server_url: "https://api.sokin.com"
 #      artifact_name: "openapi-specs-${{ needs.make-release.outputs.version }}"
 #
-#  deploy-dev-main:
-#    needs: [make-release, build-image]
-#    permissions:
-#      id-token: write
-#      contents: read
-#    secrets: inherit
-#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-#    with:
-#      stage: dev
-#      imageTag: ${{ needs.make-release.outputs.version }}
-#      run_migrations: true
-#      migrate_function_name: migrateFunctionV2
-#      use_codeartifact: true
-#      use_uv: false
-#
+  deploy-dev-main:
+    needs: [make-release, build-image]
+    permissions:
+      id-token: write
+      contents: read
+    secrets: inherit
+    uses: lodhivaibhav/shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+    with:
+      stage: dev
+      imageTag: ${{ needs.make-release.outputs.version }}
+      run_migrations: false
+      migrate_function_name: migrateFunctionV2
+      use_codeartifact: false
+      use_uv: false
+
 #  deploy-dev-workers:
 #    needs: [make-release, build-image]
 #    permissions:
