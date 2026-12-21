@@ -31,6 +31,7 @@ def display_menu():
     print("3. Multiplication")
     print("4. Division")
     print("5. Exit")
+    print("6. Exit")
 
 
 # Function to get numbers
