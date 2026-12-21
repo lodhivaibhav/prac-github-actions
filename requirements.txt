@@ -2,6 +2,7 @@ pytest
 sqlalchemy
 psycopg[binary]
 fastapi
+mangum
 uvicorn
 httpx2
 ruff==0.14.9

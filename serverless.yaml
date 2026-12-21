@@ -1,0 +1,54 @@
+# Why this file is needed:
+# `npx serverless deploy` looks for this config, not a hand-written CloudFormation template.
+# It tells Serverless which Lambda to create and which src/ handler to run.
+# API Gateway uses a catch-all so every URL is forwarded to FastAPI in src/main.py.
+# New routes in main.py do not need to be copied here again. Serverless then
+# generates the CloudFormation stack and deploys it to AWS.
+
+service: prac-github-actions
+
+frameworkVersion: "3"
+
+provider:
+  name: aws
+  runtime: python3.11
+  region: ap-south-1
+  stage: ${env:NODE_ENV, 'dev'}
+  timeout: 30
+  memorySize: 512
+  environment:
+    IMAGE_TAG: ${env:IMAGE_TAG, 'latest'}
+
+plugins:
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    fileName: requirements-lambda.txt
+    slim: true
+    strip: false
+    dockerizePip: false
+
+package:
+  individually: false
+  patterns:
+    - "!**"
+    - "src/**"
+    - "!src/**/__pycache__/**"
+    - "!src/**/*.pyc"
+
+functions:
+  api:
+    name: ${self:service}-${self:provider.stage}-api
+    handler: src.handler.handler
+    description: FastAPI app from src/main.py
+    events:
+      # Forward every method and path to FastAPI. src/main.py owns the routes.
+      - http:
+          path: /
+          method: ANY
+          cors: true
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
