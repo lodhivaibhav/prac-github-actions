@@ -1,0 +1,7 @@
+# Why this file is needed:
+# Lambda only needs runtime packages. The full requirements.txt also has test
+# and lint tools (pytest, ruff, mypy). serverless-python-requirements installs
+# this smaller list into the Lambda zip.
+fastapi
+mangum
+pydantic

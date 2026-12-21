@@ -1,0 +1,9 @@
+{
+  "name": "prac-github-actions",
+  "private": true,
+  "description": "Serverless Framework deploy config for the practice FastAPI app",
+  "devDependencies": {
+    "serverless": "^3.40.0",
+    "serverless-python-requirements": "^6.1.2"
+  }
+}
