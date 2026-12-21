@@ -1,12 +1,13 @@
-FROM python:3.12-slim
+# Why this file is needed:
+# The CI build job pushes this image to ECR. serverless.yaml then points the
+# Lambda at that image, same pattern as Sokin. This must be an AWS Lambda
+# image, not a uvicorn container, or Lambda cannot start it.
 
-WORKDIR /app
+FROM public.ecr.aws/lambda/python:3.12
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements-lambda.txt .
+RUN pip install --no-cache-dir -r requirements-lambda.txt
 
-COPY . .
+COPY src ${LAMBDA_TASK_ROOT}/src
 
-EXPOSE 8000
-
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["src.handler.handler"]
