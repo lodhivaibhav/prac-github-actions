@@ -47,6 +47,7 @@ class HealthResponse(BaseModel):
 
 @app.get("/health", response_model=HealthResponse, tags=["system"], summary="Health check")
 def health() -> HealthResponse:
+    print("this is health")
     return HealthResponse(status="ok")
 
 
