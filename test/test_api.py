@@ -8,7 +8,7 @@ client = TestClient(app)
 def test_health():
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "message": "v2"}
+    assert response.json() == {"status": "ok", "message": "v3"}
 
 
 def test_time_endpoints():
