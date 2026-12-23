@@ -136,7 +136,7 @@ jobs:
       id-token: write
       contents: read
     secrets: inherit
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+    uses: lodhivaibhav/shared-workflows/.github/workflows/serverless-deploy.yaml@v3
     with:
       stage: uat
       imageTag: ${{ needs.make-release.outputs.version }}
