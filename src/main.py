@@ -22,27 +22,27 @@ class CalculationResponse(BaseModel):
     a: float
     b: float
     result: float
-    message: str = Field(default="v2", description="Response version marker", examples=["v2"])
+    message: str = Field(default="v3", description="Response version marker", examples=["v3"])
 
 
 class TimeResponse(BaseModel):
     time: str = Field(..., description="Current time (HH:MM:SS)", examples=["14:30:05"])
-    message: str = Field(default="v2", description="Response version marker", examples=["v2"])
+    message: str = Field(default="v3", description="Response version marker", examples=["v3"])
 
 
 class DateResponse(BaseModel):
     date: str = Field(..., description="Current date (DD-MM-YYYY)", examples=["16-12-2026"])
-    message: str = Field(default="v2", description="Response version marker", examples=["v2"])
+    message: str = Field(default="v3", description="Response version marker", examples=["v3"])
 
 
 class DayResponse(BaseModel):
     day: str = Field(..., description="Current day name", examples=["Wednesday"])
-    message: str = Field(default="v2", description="Response version marker", examples=["v2"])
+    message: str = Field(default="v3", description="Response version marker", examples=["v3"])
 
 
 class HealthResponse(BaseModel):
     status: str = Field(..., examples=["ok"])
-    message: str = Field(default="v2", description="Response version marker", examples=["v2"])
+    message: str = Field(default="v3", description="Response version marker", examples=["v3"])
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"], summary="Health check")
