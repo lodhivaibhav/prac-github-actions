@@ -130,20 +130,20 @@ jobs:
 #      use_codeartifact: true
 #      use_uv: false
 #
-#  deploy-uat-main:
-#    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
-#    permissions:
-#      id-token: write
-#      contents: read
-#    secrets: inherit
-#    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
-#    with:
-#      stage: uat
-#      imageTag: ${{ needs.make-release.outputs.version }}
-#      run_migrations: ${{ !contains(github.event.head_commit.message, '[skip-migrations]') }}
-#      migrate_function_name: migrateFunctionV2
-#      use_codeartifact: true
-#      use_uv: false
+  deploy-uat-main:
+    needs: [make-release, deploy-dev-main]
+    permissions:
+      id-token: write
+      contents: read
+    secrets: inherit
+    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-deploy.yaml@v3
+    with:
+      stage: uat
+      imageTag: ${{ needs.make-release.outputs.version }}
+      run_migrations: false
+      migrate_function_name: migrateFunctionV2
+      use_codeartifact: false
+      use_uv: false
 #
 #  deploy-uat-workers:
 #    needs: [make-release, deploy-dev-main, deploy-dev-workers, deploy-dev-workers-2]
