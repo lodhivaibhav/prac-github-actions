@@ -36,7 +36,7 @@ def display_menu():
 
 # Function to get numbers
 def get_numbers():
-    "added comments"
+    "added comments..."
     a = Decimal(input("Enter first decimal number: "))
     b = Decimal(input("Enter second decimal number: "))
     return a, b
