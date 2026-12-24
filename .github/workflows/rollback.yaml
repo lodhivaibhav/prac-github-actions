@@ -1,0 +1,27 @@
+name: Serverless Rollback Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Deployment stage'
+        required: true
+        type: choice
+        options:
+          - dev
+          - uat
+          - prod
+        default: 'prod'
+      timestamp:
+        description: 'Timestamp of the deployment to revert to'
+        required: false
+
+jobs:
+  rollback:
+    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-rollback.yaml@v2
+    permissions:
+      id-token: write
+      contents: read
+    with:
+      stage: ${{ inputs.stage }}
+      timestamp: ${{ inputs.timestamp }}
