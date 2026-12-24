@@ -18,7 +18,7 @@ on:
 
 jobs:
   rollback:
-    uses: platacapital/sokin-shared-workflows/.github/workflows/serverless-rollback.yaml@v2
+    uses: lodhivaibhav/shared-workflows/.github/workflows/serverless-rollback.yaml@v2
     permissions:
       id-token: write
       contents: read
